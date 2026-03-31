@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Just For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fdfcf0;
+            --pink: #ff4d6d;
+            --tape: rgba(255, 77, 109, 0.2);
+        }
+
+        body {
+            background-color: #0f0f0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            perspective: 2000px;
+            font-family: 'Indie Flower', cursive;
+            overflow: hidden;
+        }
+
+        .book {
+            width: 350px;
+            height: 580px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background-color: var(--paper);
+            padding: 30px;
+            box-sizing: border-box;
+            border: 1px solid #dcdcdc;
+            box-shadow: inset 7px 0 30px rgba(0,0,0,0.05), 5px 5px 15px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back { transform: rotateY(180deg); background-color: #f9f9f9; }
+        .page.flipped { transform: rotateY(-180deg); }
+
+        #page1 { z-index: 3; }
+        #page2 { z-index: 2; }
+        #page3 { z-index: 1; }
+
+        h1 { font-family: 'Dancing Script'; color: var(--pink); text-align: center; font-size: 2.4rem; margin: 5px 0; }
+        h2 { font-family: 'Dancing Script'; color: #444; text-align: center; margin: 5px 0; font-size: 1.8rem; }
+        
+        .message { 
+            text-align: center; 
+            font-size: 1.05rem; 
+            color: #444; 
+            line-height: 1.5; 
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+        
+        .polaroid {
+            background: white;
+            padding: 8px 8px 22px 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-size: 0.8rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .polaroid img { width: 100%; height: 115px; object-fit: cover; border-radius: 2px; }
+        
+        .rot-left { transform: rotate(-4deg); }
+        .rot-right { transform: rotate(4deg); }
+
+        .washi {
+            position: absolute;
+            width: 55px; height: 18px;
+            background: var(--tape);
+            top: -8px; left: 50%;
+            transform: translateX(-50%) rotate(3deg);
+            z-index: 10;
+        }
+
+        .hint { position: absolute; bottom: 15px; right: 20px; font-size: 0.85rem; color: var(--pink); font-weight: bold; }
+        
+        /* Music Control Button (Hidden) */
+        #music-btn { position: fixed; bottom: 20px; left: 20px; z-index: 100; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+      <source src="https://files.catbox.moe/yn7vth.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="myAudio" loop playsinline>
+  <source src="https://files.catbox.moe/yn7vth.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="book">
+        
+        <div class="page" id="page1" onclick="flip(1)">
+            <div class="front">
+                <h1>To My Everything... ❤️</h1>
+                <div class="polaroid rot-right" style="width: 80%; margin: 25px auto;">
+                    <div class="washi"></div>
+                    <img src="https://i.ibb.co/ynmXnbsM/photo1.jpg" alt="Favorite">
+                    <p>Us against the world.</p>
+                </div>
+                <p class="message">"I wanted to make something as unique as you. Every day with you feels like a page from a beautiful story I never want to end."</p>
+                <div class="hint">Tap to open ➔</div>
+            </div>
+            <div class="back">
+                <h2>The Beginning...</h2>
+                <div class="photo-grid">
+                    <div class="polaroid rot-left"><img src="https://i.ibb.co/TM31WLQd/photo2.jpg"><p>Where it started</p></div>
+                    <div class="polaroid rot-right"><img src="https://i.ibb.co/k6hGSw9d/photo3.jpg"><p>Looking cute!</p></div>
+                </div>
+                <p class="message">Remember this day? I was so nervous just to be near you. Little did I know, you’d become my whole world.</p>
+            </div>
+        </div>
+
+        <div class="page" id="page2" onclick="flip(2)">
+            <div class="front">
+                <h2>The College Days 🎓</h2>
+                <div class="photo-grid">
+                    <div class="polaroid rot-right"><img src="https://i.ibb.co/1frkyc1g/photo4.jpg"><p>Program vibes</p></div>
+                    <div class="polaroid rot-left"><img src="https://i.ibb.co/fdBgdxYq/photo5.jpg"><p>Happy times</p></div>
+                </div>
+                <p class="message">"Even in the middle of busy college life, you were always the person I looked for in a crowded room. You make the boring days feel magical."</p>
+            </div>
+            <div class="back">
+                <h2>A Soul Connection</h2>
+                <div class="polaroid rot-left" style="width: 75%; margin: auto;">
+                    <img src="https://i.ibb.co/wFRDHRWM/photo6.jpg" style="height: 180px;">
+                    <p>Your eyes say it all.</p>
+                </div>
+                <p class="message">They say eyes are the windows to the soul. When I look into yours, I see my future, my peace, and my greatest adventure.</p>
+            </div>
+        </div>
+
+        <div class="page" id="page3" onclick="flip(3)">
+            <div class="front">
+                <h2>The End of a Chapter</h2>
+                <div class="photo-grid">
+                    <div class="polaroid rot-left"><img src="https://i.ibb.co/LX0KFTQD/photo7.jpg"><p>Last day vibes</p></div>
+                    <div class="polaroid rot-right"><img src="https://i.ibb.co/v4QGD0X0/photo8.jpg"><p>Always together</p></div>
+                </div>
+                <p class="message">"We’ve come such a long way from the first day of college. I'm so proud of us and even more excited for what's coming next."</p>
+            </div>
+            <div class="back">
+                <h1>My Forever Love</h1>
+                <p class="message" style="margin-top: 40px; font-size: 1.3rem;">
+                    "You are my favorite person, my safest place, and my greatest home. Thank you for being you."
+                </p>
+                <div style="text-align: center; font-size: 3.5rem; margin-top: 20px;">🤟❤️</div>
+                <p style="text-align:center; color:#ff4d6d; font-size: 0.9rem; margin-top: 20px;">I love you more than words can say.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById("myAudio");
+
+        function flip(pageNum) {
+            const page = document.getElementById('page' + pageNum);
+            page.classList.toggle('flipped');
+            
+            // Start music on first tap
+            audio.play().catch(e => console.log("Music needs interaction to start"));
+
+            if (page.classList.contains('flipped')) {
+                setTimeout(() => {
+                    page.style.zIndex = pageNum;
+                }, 700);
+            } else {
+                const totalPages = 3;
+                page.style.zIndex = totalPages - pageNum + 1;
+            }
+        }
+    </script>
+</body>
+</html>
